@@ -126,7 +126,7 @@ MainWindow (UI)  →  Services  →  Repositories  →  EF Core / SQLite
 
 ## Git-Verlauf und Lernweg (K5)
 
-Branch-Strategie: **Lean Git Flow**. Nur `main` und pro Schritt ein Feature-Branch `feature/<thema>`, der per Pull Request nach `main` gemerged wird. Commit-Nachrichten nennen den Schritt ("K2: ...", "V-A Security: ...").
+Branch-Strategie: **Lean Git Flow**. Nur `main` und pro Schritt ein Feature-Branch `feature/<thema>`, der per Pull Request nach `main` gemerged wird. Reine Dokumentation läuft über `docs/<thema>`. Commit-Nachrichten nennen den Schritt ("K2: ...", "V-A Security: ...").
 
 | Schritt | Branch | Pull Request |
 |---|---|---|
@@ -139,6 +139,10 @@ Branch-Strategie: **Lean Git Flow**. Nur `main` und pro Schritt ein Feature-Bran
 | V-D Observer | `feature/vd-pattern` | [#6](https://github.com/jtr120826/voyage/pull/6) |
 | V-A Security | `feature/va-security` | [#7](https://github.com/jtr120826/voyage/pull/7), Korrektur [#8](https://github.com/jtr120826/voyage/pull/8) |
 | K5 Git | `feature/k5-git` | [#9](https://github.com/jtr120826/voyage/pull/9) |
+| KI-Protokoll nachgetragen | `docs/ki-protokoll-nachtrag` | [#10](https://github.com/jtr120826/voyage/pull/10) |
+| LB1-Abgabe: Kurzdokumentation, NuGet-Pakete | `docs/lb1-abgabe` | [#11](https://github.com/jtr120826/voyage/pull/11) |
+| Bekannte Grenzen ergänzt | `docs/lb1-grenzen` | [#12](https://github.com/jtr120826/voyage/pull/12) |
+| Reflexionen überarbeitet | `docs/lb1-reflexion` | [#13](https://github.com/jtr120826/voyage/pull/13) |
 
 Anzeigen: `git log --graph --oneline`.
 
@@ -146,7 +150,7 @@ Anzeigen: `git log --graph --oneline`.
 
 **B2 Secrets:** Die gesamte Historie wurde durchsucht (Dateinamen und alle hinzugefügten Zeilen nach Passwort, Secret, Token, Connection String, `.db`, `.env`, `appsettings`). Ergebnis: Es steht kein Secret im Verlauf. Die einzige Connection String ist `Data Source=app.db`, ein relativer Dateipfad ohne Zugangsdaten. Die App hat keine `appsettings.json`, deshalb gibt es auch keine `appsettings.Example.json`. Vorsorglich schliesst die `.gitignore` jetzt `appsettings.json`, `.env`, Schlüsseldateien und alle SQLite-Dateien aus, die Datei `appsettings.Example.json` bleibt erlaubt.
 
-**B3 Pull-Request-Workflow:** Jeder Schritt lief über einen eigenen Branch und einen Pull Request mit Beschreibung (Was, Warum, Worauf achten) und eingetragenem Reviewer jtr120826. Ehrlich: Alle 12 Pull Requests (#1 bis #12) wurden ohne Review gemerged. Anfangs war ein Teammitglied abwesend, später haben wir uns bewusst dagegen entschieden, weil unser Wissen für ein gutes Review nicht gereicht hätte. Das Vier-Augen-Prinzip der Folien wurde damit nicht erfüllt.
+**B3 Pull-Request-Workflow:** Jeder Schritt lief über einen eigenen Branch und einen Pull Request mit Beschreibung (Was, Warum, Worauf achten) und eingetragenem Reviewer jtr120826. Ehrlich: Alle 13 Pull Requests (#1 bis #13) wurden ohne Review gemerged. Anfangs war ein Teammitglied abwesend, später haben wir uns bewusst dagegen entschieden, weil unser Wissen für ein gutes Review nicht gereicht hätte. Das Vier-Augen-Prinzip der Folien wurde damit nicht erfüllt.
 
 **B4 Merge-Konflikt:** Dieselbe Zeile der README-Einleitung wurde auf zwei Branches geändert (`feature/k5-konflikt-a`: "(lokal mit SQLite)", `feature/k5-konflikt-b`: "Desktop-App (WPF, .NET 10)"). Beim Merge meldete Git den Konflikt in `README.md`. **Gewählt:** beide Änderungen kombiniert. **Warum:** Sie schliessen sich nicht aus, jede liefert eine eigene Information (Speicherart, Technik). Eine Seite zu nehmen hätte die andere verworfen. Gelöst von Hand im Editor (Marker entfernt, Zeile zusammengesetzt), das Mergetool war nicht nötig.
 
@@ -163,6 +167,7 @@ Anzeigen: `git log --graph --oneline`.
 | V-D Design Patterns (Observer) | abgeschlossen (PR #6) |
 | V-A Security und Authentication | abgeschlossen (PR #7, Korrektur PR #8) |
 | K5 – Git und Kollaboration | abgeschlossen (PR #9) |
+| Dokumentation für die LB1-Abgabe | abgeschlossen (PR #10 bis #13) |
 
 ## Tech-Stack
 

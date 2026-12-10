@@ -60,4 +60,4 @@ Geprüft am 10.12.2026 mit einem frischen Klon von GitHub: Build ohne Warnungen 
 - Die Datenbank liegt relativ zum Arbeitsverzeichnis (`Data Source=app.db`). Wird die App aus einem anderen Ordner gestartet, entsteht dort eine neue, leere Datenbank.
 - Die Datenbankzugriffe laufen synchron im UI-Thread. Bei kleinen Datenmengen fällt das nicht auf.
 - Start- und Enddatum sind als Text im Format `yyyy-MM-dd` gespeichert, so schon seit der ersten Migration. Das sortiert korrekt, `DateOnly` wäre aber typsicherer.
-- Alle 12 Pull Requests wurden ohne Review gemerged. Anfangs war ein Teammitglied abwesend, später haben wir uns bewusst dagegen entschieden, weil unser Wissen für ein gutes Review nicht gereicht hätte (siehe README, K5).
+- Alle 13 Pull Requests wurden ohne Review gemerged. Anfangs war ein Teammitglied abwesend, später haben wir uns bewusst dagegen entschieden, weil unser Wissen für ein gutes Review nicht gereicht hätte (siehe README, K5).
