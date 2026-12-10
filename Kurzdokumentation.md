@@ -10,7 +10,7 @@ Ausführliche Beschreibung aller Schritte K0 bis K5: [README.md](README.md). KI-
 2. Beim ersten Start legt die Migration die Datenbank `app.db` an. Weil es noch kein Konto gibt, erscheint die **Ersteinrichtung**: Das erste Konto wird Administrator. Es gibt kein Standardkonto und kein Standardpasswort.
 3. Tests: Test-Explorer oder `dotnet test` (103 Tests).
 
-Geprüft am 10.12.2026: Build ohne Warnungen und Fehler, 103 von 103 Tests grün, Start mit leerer Datenbank direkt in die Ersteinrichtung, beide Migrationen angewendet.
+Geprüft am 10.12.2026: Build ohne Warnungen und Fehler, 103 von 103 Tests grün, Start mit leerer Datenbank direkt in die Ersteinrichtung, beide Migrationen angewendet. Zusätzlich ein Ende-zu-Ende-Test der Oberfläche per UI-Automation: 55 von 55 Prüfungen bestanden (alle Rollen, Anlegen, Bearbeiten, Löschen, Budgetwarnung, Fehleingaben, Neustart).
 
 ## Umsetzung entlang des LB1-Kriterienrasters
 
