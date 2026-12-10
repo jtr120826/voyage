@@ -22,6 +22,8 @@ public partial class MainWindow : Window
     private const string KeinProgrammpunktGewaehltMeldung = "Bitte zuerst einen Programmpunkt auswählen.";
     private const string ReiseUnvollstaendigMeldung = "Bitte Titel, Zielort, Start- und Enddatum ausfüllen.";
     private const string ProgrammpunktUnvollstaendigMeldung = "Bitte Titel, Datum und Kategorie ausfüllen.";
+    private const string BetragUngueltigMeldung = "Bitte einen gültigen Betrag eingeben, zum Beispiel 1500 oder 1500.50 (ohne Komma, Apostroph oder Minus).";
+    private const string EnddatumVorStartdatumMeldung = "Das Enddatum darf nicht vor dem Startdatum liegen.";
 
     private readonly ReiseService _reiseService;
     private readonly ProgrammpunktService _programmpunktService;
@@ -196,6 +198,18 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (!BetragEingabe.VersucheZuLesen(BudgetBox.Text, out _))
+        {
+            MessageBox.Show(BetragUngueltigMeldung);
+            return;
+        }
+
+        if (EndePicker.SelectedDate < StartPicker.SelectedDate)
+        {
+            MessageBox.Show(EnddatumVorStartdatumMeldung);
+            return;
+        }
+
         if (_bearbeiteteReiseId is int reiseId)
         {
             SpeichereBearbeiteteReise(reiseId);
@@ -250,7 +264,7 @@ public partial class MainWindow : Window
 
     private ReiseDto LeseReiseAusFormular()
     {
-        decimal.TryParse(BudgetBox.Text, NumberStyles.Number, CultureInfo.InvariantCulture, out var budget);
+        BetragEingabe.VersucheZuLesen(BudgetBox.Text, out var budget);
 
         return new ReiseDto
         {
@@ -343,6 +357,12 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (!BetragEingabe.VersucheZuLesen(KostenBox.Text, out _))
+        {
+            MessageBox.Show(BetragUngueltigMeldung);
+            return;
+        }
+
         _programmpunktService.Hinzufuegen(reise.Id, LeseProgrammpunktAusFormular());
         LeereProgrammpunktFormular();
     }
@@ -352,6 +372,12 @@ public partial class MainWindow : Window
         if (!IstProgrammpunktFormularVollstaendig())
         {
             MessageBox.Show(ProgrammpunktUnvollstaendigMeldung);
+            return;
+        }
+
+        if (!BetragEingabe.VersucheZuLesen(KostenBox.Text, out _))
+        {
+            MessageBox.Show(BetragUngueltigMeldung);
             return;
         }
 
@@ -389,7 +415,7 @@ public partial class MainWindow : Window
 
     private ProgrammpunktDto LeseProgrammpunktAusFormular()
     {
-        decimal.TryParse(KostenBox.Text, NumberStyles.Number, CultureInfo.InvariantCulture, out var kosten);
+        BetragEingabe.VersucheZuLesen(KostenBox.Text, out var kosten);
 
         return new ProgrammpunktDto
         {
