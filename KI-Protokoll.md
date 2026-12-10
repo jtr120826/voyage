@@ -48,7 +48,7 @@
 | 06.11. | Wie stehen wir im Projekt? | Abgleich mit Semesterplan und LB1-Raster: Rückstand bei K3/K4, fehlendes KI-Protokoll, fehlende Update-Funktion | – |
 | 06.11. | Branch, PR #3 | 3 Commits, gemergt | – |
 
-**Reflexion:** Wir denken, dass Repository und DTOs Sinn machen. Für ein ungeübtes Auge sind die vielen neuen Klassen aber auch sehr verwirrend. AutoMapper wurde nicht verwendet, weil der Auftrag manuelles Mapping vorgab. `ReiseDto` trägt berechnete Werte wie das verbleibende Budget, `ProgrammpunktDto` ist fast eine 1:1-Kopie der Entity.
+**Reflexion:** Wir finden Repository und DTOs sinnvoll. Aber die vielen neuen Klassen haben uns zuerst verwirrt.
 
 ## K4 – Clean Code und Unit Tests
 
@@ -76,7 +76,7 @@
 
 **Reflexion:**
 - **Warum V-D:** Wir haben V-D gewählt, weil es machbar klang.
-- **Gewähltes Pattern:** Observer, weil das Hauptfenster vorher an 7 Stellen von Hand neu laden musste und man das vergessen konnte. Heute gibt es nur einen Abonnenten.
+- **Gewähltes Pattern:** Wir haben Observer gewählt. Vorher musste das Fenster an 7 Stellen neu laden. Das konnte man leicht vergessen.
 - **Vorschlag der KI nicht übernommen:** Die KI hat zuerst zusätzlich Strategy für eine Sortierung vorgeschlagen, Factory Method wurde ebenfalls geprüft. Wir finden es gut, dass das verworfen wurde, weil es dafür in der App kein echtes Problem gab.
 
 ## V-A Security und Authentication
@@ -93,9 +93,9 @@
 
 **Reflexion:**
 - **Warum V-A:** Wir haben V-A aus Interesse gewählt.
-- **Hash-Verfahren:** PBKDF2-HMAC-SHA256, 600 000 Iterationen, Salt pro Passwort. Argon2id wäre laut OWASP die erste Wahl, braucht aber ein Fremdpaket. PBKDF2 ist in .NET eingebaut.
+- **Hash-Verfahren:** Wir speichern keine Passwörter, nur einen Hash mit Salt. Wir haben PBKDF2 genommen, weil es in .NET schon eingebaut ist.
 - **Hat die KI etwas Veraltetes vorgeschlagen?** Nein. Die Zahl 600 000 haben wir zusätzlich selbst auf der OWASP-Seite (Password Storage Cheat Sheet) nachgeschaut, sie entspricht der aktuellen Empfehlung.
-- **Wo hätte in K0–K5 schon eine Berechtigungsprüfung hingehört?** Überall dort, wo Daten verändert werden: `Hinzufuegen`, `Aktualisieren`, `Loeschen` und `ErledigtUmschalten` in beiden Services, ab den ersten Schreibzugriffen (K1/K2). Auch die Bearbeiten-Funktion (PR #5) war ohne Prüfung für jeden offen. Eine Prüfung nur in der Oberfläche hätte nicht gereicht, weil die Services ohne Klick aufrufbar sind (siehe `ServiceBerechtigungTests`).
+- **Wo hätte in K0–K5 schon eine Berechtigungsprüfung hingehört?** Die Prüfung gehört überall hin, wo Daten geändert werden. Sie muss im Service sein, nicht nur in der Oberfläche. Sonst kann man sie umgehen.
 - **Offen gelassen (ehrlich):** Keine Sperre nach Fehlversuchen, unverschlüsselte Datenbankdatei, Daten gehören nicht einzelnen Benutzern. Steht so im README.
 
 ## K5 Git und Kollaboration
@@ -110,7 +110,7 @@
 
 **Reflexion:**
 - **Hat uns die KI beim Git-Verlauf geholfen oder behindert?** Sie hat uns geholfen, zum Beispiel beim Durchsuchen der ganzen Historie nach Secrets.
-- **Ehrliche Lücke:** Alle Pull Requests wurden ohne Review gemerged. Anfangs war ein Teammitglied abwesend, später haben wir uns bewusst dagegen entschieden, weil unser Wissen für ein gutes Review nicht gereicht hätte. Das ist im README so festgehalten und nicht nachträglich beschönigt.
+- **Ehrliche Lücke:** Alle Pull Requests wurden ohne Review gemerged. Anfangs war ein Teammitglied abwesend, später haben wir uns bewusst dagegen entschieden, weil unser Wissen für ein gutes Review nicht gereicht hätte.
 
 ## Abgabe-Vorbereitung LB1 und LB2
 
@@ -120,9 +120,10 @@
 | 10.12. | Kurzdokumentation erstellen | `Kurzdokumentation.md` entlang der sechs Kriterien des LB1-Rasters, Architekturentscheide mit Begründung, Vertiefungen mit Kriterium, bekannte Grenzen. Jede Aussage wurde gegen den Code geprüft ([PR #11](https://github.com/jtr120826/voyage/pull/11)) | Dabei im README zwei Ungenauigkeiten gefunden und korrigiert: Bei K4 standen 38 Tests, zum Abschluss von K4 waren es 20. Bei V-A fehlte der Verweis auf PR #7 |
 | 10.12. | Demo und Fachgespräch vorbereiten | Ablauf für 5 Minuten mit Aufteilung im Team, Fragen mit Bezug auf unseren Code (nicht im Repo) | Antworten bewusst nur als Stichworte, damit wir im Gespräch in eigenen Worten antworten |
 | 10.12. | Rückmeldung von Abu zum Übungsblatt prüfen und einarbeiten | Jeder Hinweis wurde am Code nachgeprüft, alle stimmten. Übernommen: Demo-Tipps (Beträge als ganze Zahl, kurze Benutzernamen), sieben zusätzliche Fachgespräch-Fragen, Fakten zum Supportende von EF Core 9. In der Kurzdokumentation vier bekannte Grenzen ergänzt ([PR #12](https://github.com/jtr120826/voyage/pull/12)) | Zwei Fehler der KI: Die Antwort auf die Web-API-Frage war zu einfach (drei Repositories statt einem, `Include` als versteckte Bedingung). Und die Aussage „kein Event bei unbekannter Id“ hatte sie ungeprüft aus dem README in die Kurzdokumentation übernommen, für `Loeschen` stimmt sie nicht. Den Code haben wir bewusst nicht mehr geändert, einen Tag vor Abgabe und Demo |
-| 10.12. | Reflexionen überarbeiten (zweite Rückmeldung von Abu) | Die KI hat uns zu jedem Kapitel Fragen gestellt, wir haben sie beantwortet, und sie hat beim Formulieren geholfen. Ausserdem korrigiert: alle Pull Requests ohne Review statt nur #1 bis #8, „Teammitglied“ statt „Partner“, Du-Formulierungen in die Wir-Form gebracht. PR #10 bis #13 im README nachgetragen ([PR #13](https://github.com/jtr120826/voyage/pull/13)) |
+| 10.12. | Reflexionen überarbeiten (zweite Rückmeldung von Abu) | Die KI hat uns zu jedem Kapitel Fragen gestellt, wir haben sie beantwortet, und sie hat beim Formulieren geholfen. Ausserdem korrigiert: alle Pull Requests ohne Review statt nur #1 bis #8, „Teammitglied“ statt „Partner“, Du-Formulierungen in die Wir-Form gebracht. PR #10 bis #13 im README nachgetragen ([PR #13](https://github.com/jtr120826/voyage/pull/13)) | Die Reflexionen waren vorher Entwürfe der KI. Wir haben sie durch unsere Antworten ersetzt und Einschätzungen gestrichen, die nicht von uns stammen |
 | 10.12. | Kriterienraster LB1 von Ilias abgleichen | Das Raster ist neuer als der Modulleitfaden: Seit dem 20.11.2026 sind die Vertiefungen kein eigenes Kriterium mehr, und die Gewichte haben sich geändert. Kurzdokumentation angepasst, V-A der Schichtenarchitektur und V-D der Codequalität zugeordnet. Weil das Raster Fehlerbehandlung bei typischen Fehleingaben zum Soll zählt, Eingabeprüfung ergänzt (Beträge, Reihenfolge der Daten) und 12 Tests dazu geschrieben (103 insgesamt). Gegenprobe: Mit dem alten Einlesen schlugen die Tests für `1500,50` und `-5` fehl ([PR #14](https://github.com/jtr120826/voyage/pull/14)) | Die Kurzdokumentation aus PR #11 nannte noch die alten Gewichte aus dem Modulleitfaden, weil die KI das neuere Raster nicht kannte. Vorher hatte die KI geraten, den Code nicht mehr zu ändern. Mit dem Raster haben wir anders entschieden |
-| 10.12. | Alles testen, was für die Demo morgen relevant ist | Ein Skript bediente die App per UI-Automation wie ein Benutzer, mit frischer Datenbank: 55 Prüfungen zu Ersteinrichtung, allen drei Rollen, Anlegen, Bearbeiten, Löschen, Erledigt, Budgetwarnung, Fehleingaben, Abmelden, falschem Passwort, Neustart und Passwort nicht im Klartext. Alle bestanden. Gegenprobe gegen die alte Version ohne Eingabeprüfung: 20 Prüfungen schlugen fehl, etwa weil `1'500` still als Budget 0 gespeichert wurde | Die KI hatte zuerst nur Build, Unit-Tests und den Start geprüft und das auch so gesagt. Erst auf unsere Nachfrage hat sie die Oberfläche getestet. Fehler im Testskript, nicht in der App: Das Meldungsfenster von Windows zeigte der UI-Automation keinen OK-Knopf, deshalb wurden Text und Schliessen über die Windows-API gelöst | Die Reflexionen waren vorher Entwürfe der KI. Wir haben sie durch unsere Antworten ersetzt und Einschätzungen gestrichen, die nicht von uns stammen |
+| 10.12. | Alles testen, was für die Demo morgen relevant ist | Ein Skript bediente die App per UI-Automation wie ein Benutzer, mit frischer Datenbank: 55 Prüfungen zu Ersteinrichtung, allen drei Rollen, Anlegen, Bearbeiten, Löschen, Erledigt, Budgetwarnung, Fehleingaben, Abmelden, falschem Passwort, Neustart und Passwort nicht im Klartext. Alle bestanden. Gegenprobe gegen die alte Version ohne Eingabeprüfung: 20 Prüfungen schlugen fehl, etwa weil `1'500` still als Budget 0 gespeichert wurde | Die KI hatte zuerst nur Build, Unit-Tests und den Start geprüft und das auch so gesagt. Erst auf unsere Nachfrage hat sie die Oberfläche getestet. Fehler im Testskript, nicht in der App: Das Meldungsfenster von Windows zeigte der UI-Automation keinen OK-Knopf, deshalb wurden Text und Schliessen über die Windows-API gelöst |
+| 10.12. | Reflexionen in einfache Worte bringen | Fünf Reflexionsstellen (K3, V-D, zweimal V-A, K5) in kurze, einfache Sätze gekürzt. Nur bestehender Inhalt, technische Aufzählungen gestrichen, nichts Neues dazugeschrieben. Eine verrutschte Tabellenzelle korrigiert | Die KI hat abgelehnt, fehlende Erfahrungen zu erfinden, und nur gekürzt |
 
 ## Verwendete NuGet-Pakete
 
