@@ -1,6 +1,6 @@
 # KI-Protokoll Reiseplaner (PROG1 HS26)
 
-**Tool:** Claude Code (Claude Sonnet 5.x), Desktop-App. Kein GitHub Copilot im Einsatz.
+**Tool:** Claude Code (Claude Sonnet 5.x, für die Abgabe-Vorbereitung am 10.12. Claude Opus 5.5), Desktop-App. Kein GitHub Copilot im Einsatz.
 **Hinweis:** Der Code wurde fast vollständig von der KI geschrieben. Verstehen und erklären müssen wir ihn selbst (LB2, LB3).
 **Status:** Entwurf, aus dem Chat-Verlauf zusammengefasst. Reflexionsantworten bitte mit eigener Erfahrung prüfen und ergänzen.
 
@@ -112,3 +112,30 @@
 - **Was bleibt bei uns?** Die Entscheidung im Konflikt (welche Version, warum) und die Prüfung, ob ein Review wirklich stattgefunden hat. Die KI kann einen Pull Request beschreiben, aber nicht für den Partner prüfen.
 - **Ehrliche Lücke:** PR #1 bis #8 wurden ohne Review des Partners gemerged (er war abwesend). Das ist im README so festgehalten und nicht nachträglich beschönigt.
 - **Rückblick:** Hätten wir von Anfang an Commit-Nachrichten wie "K2: ..." und Branches nach `feature/<thema>` benutzt, wäre B1 überflüssig gewesen. Das haben wir ab K1 gemacht.
+
+## Abgabe-Vorbereitung LB1 und LB2
+
+| Datum | Prompt (kurz) | Nützlich | Korrigiert / falsch |
+|---|---|---|---|
+| 10.12. | Repo vor der Abgabe prüfen (Modulleitfaden als Vorlage) | Frischer Klon von GitHub statt der lokalen Kopie: Build ohne Warnungen, 91 von 91 Tests grün, Start mit leerer Datenbank direkt in die Ersteinrichtung, beide Migrationen angewendet, kein Standardkonto. Repo öffentlich, keine `bin/`, `obj/` oder Datenbank im Repo | `gh` war nicht angemeldet und ein PDF-Werkzeug fehlte. Sichtbarkeit anonym über die GitHub-Adresse geprüft, Leitfaden-Text mit `pypdf` ausgelesen |
+| 10.12. | Kurzdokumentation erstellen | `Kurzdokumentation.md` entlang der sechs Kriterien des LB1-Rasters, Architekturentscheide mit Begründung, Vertiefungen mit Kriterium, bekannte Grenzen. Jede Aussage wurde gegen den Code geprüft | Dabei im README zwei Ungenauigkeiten gefunden und korrigiert: Bei K4 standen 38 Tests, zum Abschluss von K4 waren es 20. Bei V-A fehlte der Verweis auf PR #7 |
+| 10.12. | Demo und Fachgespräch vorbereiten | Ablauf für 5 Minuten mit Aufteilung im Team, Fragen mit Bezug auf unseren Code (nicht im Repo) | Antworten bewusst nur als Stichworte, damit wir im Gespräch in eigenen Worten antworten |
+
+## Verwendete NuGet-Pakete
+
+| Paket | Version | Wozu | Auswahl und Prüfung |
+|---|---|---|---|
+| `Microsoft.EntityFrameworkCore.Sqlite` | 9.0.20 | ORM mit SQLite-Provider | In K2 von der KI nach den Folien eingebunden. Läuft auf .NET 10 |
+| `Microsoft.EntityFrameworkCore.Design` | 9.0.20 | Migrationen erstellen (`dotnet ef`) | Nur zur Entwicklungszeit (`PrivateAssets=all`), kommt nicht in die ausgelieferte App |
+| `SQLitePCLRaw.bundle_e_sqlite3` | 3.0.5 | Native SQLite-Bibliothek | Bewusst explizit referenziert: In K0 gab es eine Sicherheitswarnung zur älteren, indirekt mitgelieferten Version, deshalb auf eine neuere Version gepinnt |
+| `xunit`, `xunit.runner.visualstudio` | 2.9.3, 3.1.5 | Unit Tests (K4) | Testframework aus den K4-Unterlagen |
+| `Microsoft.NET.Test.Sdk` | 18.11.0 | Testausführung (`dotnet test`, Test-Explorer) | Gehört zu jedem .NET-Testprojekt |
+
+**Bewusst kein Paket:** Kein Argon2-Paket für das Passwort-Hashing (PBKDF2 ist in .NET eingebaut, siehe V-A), kein AutoMapper (manuelles Mapping laut Auftrag K3), kein DI-Container (wenige Klassen, Zusammensetzung von Hand in `App.xaml.cs`). Jedes Fremdpaket ist zusätzlicher Code, dem wir vertrauen und den wir aktuell halten müssen.
+
+## Gesamtreflexion LB1 (Entwurf)
+
+- **Wo die KI stark war:** In kurzer Zeit lauffähiger Code, der sich an die Vorgaben der Unterlagen hielt. Ab K0 hat die KI ihre Arbeit selbst geprüft: bauen, die App per UI-Automation bedienen, Tests schreiben und mit Gegenproben kontrollieren, Empfehlungen an der Quelle nachlesen (OWASP) statt aus dem Gedächtnis.
+- **Typische Fehler, die wir gefunden haben:** Die erste Lieferung war nie gebaut worden (K0). Diagnosen können falsch sein, auch die eigenen Messwerkzeuge der KI (DPI-Messfehler in K0, Fehler in Testskripten in V-D und V-A). Ein Test war wertlos, weil er nie fehlschlagen konnte (K4). Die Passwort-Mindestlänge von 10 war eine unbelegte Annahme (V-A). Der erste Pattern-Vorschlag hätte ein künstliches Problem gebraucht (V-D).
+- **Was bei uns geblieben ist:** Die Entscheide: App-Idee, Wahl der Vertiefungen, Passwortlänge 8, Lösung des Merge-Konflikts. Und das Verstehen: Der Code stammt fast vollständig von der KI, erklären müssen wir ihn selbst. Das Review durch den Partner konnte die KI nicht ersetzen und hat bei PR #1 bis #8 gefehlt.
+- **Wichtigste Erkenntnis:** Bei jedem Ergebnis der KI fragen, wie man es überprüfen kann, und dann prüfen: ein Test, der fehlschlagen kann, eine Quelle, ein frischer Klon statt der lokalen Kopie.

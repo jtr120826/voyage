@@ -3,6 +3,8 @@
 Desktop-App (WPF, .NET 10) zur Planung von Reisen mit Programmpunkten und Budget-Überwachung (lokal mit SQLite).
 Entstanden im Modul PROG1 (gibb) als laufendes Projekt über K0–K5 und die Vertiefungen V-A und V-D.
 
+Für die LB1-Abgabe: [Kurzdokumentation](Kurzdokumentation.md) und [KI-Protokoll](KI-Protokoll.md).
+
 ## Funktionen
 
 - **Reisen verwalten**: anlegen, bearbeiten, löschen (Titel, Zielort, Start-/Enddatum, Budget)
@@ -69,7 +71,7 @@ MainWindow (UI)  →  Services  →  Repositories  →  EF Core / SQLite
 
 **Single Responsibility:** Die Klick-Handler im `MainWindow` haben das Formular geprüft, das DTO gebaut, den Service aufgerufen und das Formular geleert, alles in einer Methode. Jede dieser Aufgaben hat jetzt eine eigene Methode (`IstReiseFormularVollstaendig`, `LeseReiseAusFormular`, `LeereReiseFormular`), der Handler steuert nur noch den Ablauf. So lässt sich jede Aufgabe einzeln lesen und ändern, etwa wenn ein Formularfeld dazukommt. Die else-if-Kette für die Platzhalter ist durch ein `Dictionary` ersetzt.
 
-**Tests:** 38 xUnit-Tests für beide Services, ohne Datenbank dank Fake-Repositories (`Reiseplaner.Tests/Fakes`). Darunter Positivtests, Negativtests (nicht existierende Id) und Grenzfälle (Kosten genau am Budget). Das wäre ohne die Interfaces aus K3 nicht möglich gewesen: Die Services erzeugten ihr Repository früher selbst und hätten immer an der echten Datenbank gehangen.
+**Tests:** xUnit-Tests für beide Services (20 zum Abschluss von K4, heute 91 insgesamt), ohne Datenbank dank Fake-Repositories (`Reiseplaner.Tests/Fakes`). Darunter Positivtests, Negativtests (nicht existierende Id) und Grenzfälle (Kosten genau am Budget). Das wäre ohne die Interfaces aus K3 nicht möglich gewesen: Die Services erzeugten ihr Repository früher selbst und hätten immer an der echten Datenbank gehangen.
 
 ## Vertiefungen
 
@@ -159,7 +161,7 @@ Anzeigen: `git log --graph --oneline`.
 | K4 – Clean Code und Unit Tests | abgeschlossen (PR #4) |
 | Bearbeiten-Funktion (vollständiges CRUD) | abgeschlossen (PR #5) |
 | V-D Design Patterns (Observer) | abgeschlossen (PR #6) |
-| V-A Security und Authentication | abgeschlossen |
+| V-A Security und Authentication | abgeschlossen (PR #7, Korrektur PR #8) |
 | K5 – Git und Kollaboration | abgeschlossen (PR #9) |
 
 ## Tech-Stack
