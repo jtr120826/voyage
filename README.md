@@ -144,6 +144,7 @@ Branch-Strategie: **Lean Git Flow**. Nur `main` und pro Schritt ein Feature-Bran
 | LB1-Abgabe: Kurzdokumentation, NuGet-Pakete | `docs/lb1-abgabe` | [#11](https://github.com/jtr120826/voyage/pull/11) |
 | Bekannte Grenzen ergänzt | `docs/lb1-grenzen` | [#12](https://github.com/jtr120826/voyage/pull/12) |
 | Reflexionen überarbeitet | `docs/lb1-reflexion` | [#13](https://github.com/jtr120826/voyage/pull/13) |
+| Eingabeprüfung, Kurzdoku nach Kriterienraster | `feature/eingabepruefung` | [#14](https://github.com/jtr120826/voyage/pull/14) |
 
 Anzeigen: `git log --graph --oneline`.
 
@@ -169,6 +170,7 @@ Anzeigen: `git log --graph --oneline`.
 | V-A Security und Authentication | abgeschlossen (PR #7, Korrektur PR #8) |
 | K5 – Git und Kollaboration | abgeschlossen (PR #9) |
 | Dokumentation für die LB1-Abgabe | abgeschlossen (PR #10 bis #13) |
+| Eingabeprüfung (Fehlerbehandlung bei Fehleingaben) | abgeschlossen (PR #14) |
 
 ## Tech-Stack
 
