@@ -12,13 +12,14 @@ Für die LB1-Abgabe: [Kurzdokumentation](Kurzdokumentation.md) und [KI-Protokoll
 - **Budget-Übersicht**: Geplantes und Verbleibendes Budget stehen direkt in der Reisen-Liste und werden live aktualisiert; Warnung bei Überschreitung
 - **Anmeldung mit Rollen**: Leser, Sachbearbeiter, Administrator (siehe V-A)
 - **Eingabefelder** mit Platzhaltertext (z. B. "Reisetitel"), der beim Tippen verschwindet
+- **Eingabeprüfung**: Fehlende Pflichtfelder, ungültige oder negative Beträge und ein Enddatum vor dem Startdatum lehnt die App mit einer Meldung ab. Beträge mit Punkt als Dezimaltrennzeichen eingeben, z. B. `1500.50`
 
 ## Projektstruktur
 
 ```
 Reiseplaner.sln
 ├── Reiseplaner/          WPF-App (.NET 10)
-└── Reiseplaner.Tests/    xUnit-Tests (91 Tests)
+└── Reiseplaner.Tests/    xUnit-Tests (103 Tests)
 ```
 
 Starten: `Reiseplaner.sln` in Visual Studio öffnen, Startprojekt `Reiseplaner`. Tests: Test-Explorer oder `dotnet test`.
@@ -71,7 +72,7 @@ MainWindow (UI)  →  Services  →  Repositories  →  EF Core / SQLite
 
 **Single Responsibility:** Die Klick-Handler im `MainWindow` haben das Formular geprüft, das DTO gebaut, den Service aufgerufen und das Formular geleert, alles in einer Methode. Jede dieser Aufgaben hat jetzt eine eigene Methode (`IstReiseFormularVollstaendig`, `LeseReiseAusFormular`, `LeereReiseFormular`), der Handler steuert nur noch den Ablauf. So lässt sich jede Aufgabe einzeln lesen und ändern, etwa wenn ein Formularfeld dazukommt. Die else-if-Kette für die Platzhalter ist durch ein `Dictionary` ersetzt.
 
-**Tests:** xUnit-Tests für beide Services (20 zum Abschluss von K4, heute 91 insgesamt), ohne Datenbank dank Fake-Repositories (`Reiseplaner.Tests/Fakes`). Darunter Positivtests, Negativtests (nicht existierende Id) und Grenzfälle (Kosten genau am Budget). Das wäre ohne die Interfaces aus K3 nicht möglich gewesen: Die Services erzeugten ihr Repository früher selbst und hätten immer an der echten Datenbank gehangen.
+**Tests:** xUnit-Tests für beide Services (20 zum Abschluss von K4, heute 103 insgesamt), ohne Datenbank dank Fake-Repositories (`Reiseplaner.Tests/Fakes`). Darunter Positivtests, Negativtests (nicht existierende Id) und Grenzfälle (Kosten genau am Budget). Das wäre ohne die Interfaces aus K3 nicht möglich gewesen: Die Services erzeugten ihr Repository früher selbst und hätten immer an der echten Datenbank gehangen.
 
 ## Vertiefungen
 
@@ -143,6 +144,7 @@ Branch-Strategie: **Lean Git Flow**. Nur `main` und pro Schritt ein Feature-Bran
 | LB1-Abgabe: Kurzdokumentation, NuGet-Pakete | `docs/lb1-abgabe` | [#11](https://github.com/jtr120826/voyage/pull/11) |
 | Bekannte Grenzen ergänzt | `docs/lb1-grenzen` | [#12](https://github.com/jtr120826/voyage/pull/12) |
 | Reflexionen überarbeitet | `docs/lb1-reflexion` | [#13](https://github.com/jtr120826/voyage/pull/13) |
+| Eingabeprüfung, Kurzdoku nach Kriterienraster | `feature/eingabepruefung` | [#14](https://github.com/jtr120826/voyage/pull/14) |
 
 Anzeigen: `git log --graph --oneline`.
 
@@ -150,7 +152,7 @@ Anzeigen: `git log --graph --oneline`.
 
 **B2 Secrets:** Die gesamte Historie wurde durchsucht (Dateinamen und alle hinzugefügten Zeilen nach Passwort, Secret, Token, Connection String, `.db`, `.env`, `appsettings`). Ergebnis: Es steht kein Secret im Verlauf. Die einzige Connection String ist `Data Source=app.db`, ein relativer Dateipfad ohne Zugangsdaten. Die App hat keine `appsettings.json`, deshalb gibt es auch keine `appsettings.Example.json`. Vorsorglich schliesst die `.gitignore` jetzt `appsettings.json`, `.env`, Schlüsseldateien und alle SQLite-Dateien aus, die Datei `appsettings.Example.json` bleibt erlaubt.
 
-**B3 Pull-Request-Workflow:** Jeder Schritt lief über einen eigenen Branch und einen Pull Request mit Beschreibung (Was, Warum, Worauf achten) und eingetragenem Reviewer jtr120826. Ehrlich: Alle 13 Pull Requests (#1 bis #13) wurden ohne Review gemerged. Anfangs war ein Teammitglied abwesend, später haben wir uns bewusst dagegen entschieden, weil unser Wissen für ein gutes Review nicht gereicht hätte. Das Vier-Augen-Prinzip der Folien wurde damit nicht erfüllt.
+**B3 Pull-Request-Workflow:** Jeder Schritt lief über einen eigenen Branch und einen Pull Request mit Beschreibung (Was, Warum, Worauf achten) und eingetragenem Reviewer jtr120826. Ehrlich: Alle Pull Requests wurden ohne Review gemerged. Anfangs war ein Teammitglied abwesend, später haben wir uns bewusst dagegen entschieden, weil unser Wissen für ein gutes Review nicht gereicht hätte. Das Vier-Augen-Prinzip der Folien wurde damit nicht erfüllt.
 
 **B4 Merge-Konflikt:** Dieselbe Zeile der README-Einleitung wurde auf zwei Branches geändert (`feature/k5-konflikt-a`: "(lokal mit SQLite)", `feature/k5-konflikt-b`: "Desktop-App (WPF, .NET 10)"). Beim Merge meldete Git den Konflikt in `README.md`. **Gewählt:** beide Änderungen kombiniert. **Warum:** Sie schliessen sich nicht aus, jede liefert eine eigene Information (Speicherart, Technik). Eine Seite zu nehmen hätte die andere verworfen. Gelöst von Hand im Editor (Marker entfernt, Zeile zusammengesetzt), das Mergetool war nicht nötig.
 
@@ -168,6 +170,7 @@ Anzeigen: `git log --graph --oneline`.
 | V-A Security und Authentication | abgeschlossen (PR #7, Korrektur PR #8) |
 | K5 – Git und Kollaboration | abgeschlossen (PR #9) |
 | Dokumentation für die LB1-Abgabe | abgeschlossen (PR #10 bis #13) |
+| Eingabeprüfung (Fehlerbehandlung bei Fehleingaben) | abgeschlossen (PR #14) |
 
 ## Tech-Stack
 
