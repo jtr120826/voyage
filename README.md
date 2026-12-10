@@ -122,7 +122,7 @@ MainWindow (UI)  →  Services  →  Repositories  →  EF Core / SQLite
 
 **Nicht gewählt:** Strategy (in der App gibt es keine if/else-Kette mit gleicher Signatur) und Factory Method (keine wachsenden Objektvarianten). Dort gäbe es kein echtes Problem, ein Pattern wäre Selbstzweck.
 
-**Tests:** 10 Tests prüfen das Event: Es kommt bei jeder Änderung, bei unbekannter Id nicht, und mehrere unabhängige Abonnenten werden alle informiert.
+**Tests:** 10 Tests prüfen das Event: Es kommt bei jeder Änderung, bei `Aktualisieren` und `ErledigtUmschalten` mit unbekannter Id nicht (bei `Loeschen` dagegen schon, das ist harmlos), und mehrere unabhängige Abonnenten werden alle informiert.
 
 ## Git-Verlauf und Lernweg (K5)
 

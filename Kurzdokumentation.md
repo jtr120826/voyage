@@ -49,10 +49,14 @@ Geprüft am 10.12.2026 mit einem frischen Klon von GitHub: Build ohne Warnungen 
 - **Problem:** Das `MainWindow` musste nach jeder Änderung an 7 Stellen von Hand neu laden. Wer das vergass, sah veraltete Budgetwerte.
 - **Lösung:** `ReiseService` und `ProgrammpunktService` lösen nach jeder Änderung das Event `DatenGeaendert` aus. Das `MainWindow` abonniert es einmal und lädt sich selbst neu.
 - **Ehrliche Einschätzung:** Heute gibt es nur einen Abonnenten. Der Gewinn ist, dass das Neuladen nicht mehr vergessen werden kann. Strategy und Factory Method wurden geprüft und verworfen, weil es in der App kein passendes Problem dafür gibt.
-- **Tests:** 10 Tests prüfen das Event: Es kommt bei jeder Änderung, bei unbekannter Id nicht, und mehrere Abonnenten werden alle informiert. Aus V-A kommt dazu, dass eine abgelehnte Aktion kein Event auslöst.
+- **Tests:** 10 Tests prüfen das Event: Es kommt bei jeder Änderung, bei `Aktualisieren` und `ErledigtUmschalten` mit unbekannter Id nicht, und mehrere Abonnenten werden alle informiert. Aus V-A kommt dazu, dass eine abgelehnte Aktion kein Event auslöst. `Loeschen` mit unbekannter Id löst das Event trotzdem aus. Das ist harmlos, die Liste lädt nur einmal unnötig neu.
 
 ## Bekannte Grenzen
 
+- Pflichtfelder prüft nur die Oberfläche, und nur auf Vollständigkeit (`IstReiseFormularVollstaendig`). Die Services speichern auch einen leeren Titel, und weder Oberfläche noch Service verhindern ein negatives Budget oder ein Enddatum vor dem Startdatum. Richtig wäre eine Prüfung im Service, so wie es `AuthService.Speichere` bei den Benutzerkonten macht.
+- Beträge werden mit `InvariantCulture` gelesen. Aus `1500,50` wird 150 050, und eine ungültige Eingabe wie `1'500` wird ohne Meldung zu 0, weil das Ergebnis von `TryParse` nicht geprüft wird.
+- Die 91 Tests decken die Services ab, aber nicht die Repositories, die EF-Core-Abfragen und die Oberfläche. Die Repositories erzeugen ihren `AppDbContext` selbst und lassen sich deshalb nicht mit einer Testdatenbank prüfen.
+- EF Core 9 bekommt seit dem 10.11.2026 keinen Support mehr. Der nächste Schritt wäre das Update auf EF Core 10 (LTS, Support bis November 2028).
 - Die Datenbank liegt relativ zum Arbeitsverzeichnis (`Data Source=app.db`). Wird die App aus einem anderen Ordner gestartet, entsteht dort eine neue, leere Datenbank.
 - Die Datenbankzugriffe laufen synchron im UI-Thread. Bei kleinen Datenmengen fällt das nicht auf.
 - Start- und Enddatum sind als Text im Format `yyyy-MM-dd` gespeichert, so schon seit der ersten Migration. Das sortiert korrekt, `DateOnly` wäre aber typsicherer.
